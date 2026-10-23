@@ -2,7 +2,7 @@
 
 What is left, in the order it is worth doing.
 
-Done so far: the logger and sinks, the lock-free async queue, colour with per-logger names, Linux (GCC 14 under WSL), JSON Lines with typed fields, five review rounds, the fixes from a game built on it, the agent profile and the run summary, and in 0.4.0 (on `beta`) the lock-free sink list, context fields, `ETCH_LEVEL`, rate limiting, a debugger sink, and benchmark percentiles. What is left, in the order it is worth doing:
+Done so far: the logger and sinks, the lock-free async queue, colour with per-logger names, Linux (GCC 14 under WSL), JSON Lines with typed fields, six review rounds, the fixes from a game built on it, the agent profile and the run summary, and in 0.4.0 the lock-free sink list, context fields, `ETCH_LEVEL`, rate limiting, a debugger sink, and benchmark percentiles. What is left, in the order it is worth doing:
 
 1. **Continuous integration.** Written and tried on 23 October 2026 (MSVC and GCC 14, Debug and Release, Clang with libc++ allowed to fail, the injected bugs as their own job), then taken out again for now; commit `94e1ed0` on `beta` has the workflow file to restore. A GitHub Actions matrix (MSVC, GCC 14, Clang with libc++) that configures, builds, runs CTest and the mutation script on every push. Cheap, and it turns "tested on two machines" into a claim anyone can check.
 2. **Clang and libc++.** Never built. libc++ 20 should work as is; 18 and 19 need `-fexperimental-library` for `std::jthread`, and the time zone fallback path has never run for real.
