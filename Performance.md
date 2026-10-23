@@ -15,6 +15,7 @@ Measured with `etch_bench` on an AMD Ryzen 7 7800X3D, Release builds: Windows 11
 | Same, sustained with the default 4,096-slot ring (the caller waits whenever the worker is behind) | about 450 to 580 ns | about 390 to 440 ns |
 | Same, sustained, JSON file | about 600 ns | about 730 to 925 ns |
 | End to end per line including the worker's write, text file | about 460 to 620 ns | about 390 to 450 ns |
+| Four threads logging at once into a sink that does nothing, measured inside each thread | about 350 ns (median 255 ns, p99 375 ns) | not yet measured |
 | Four threads logging at once through the async sink, measured inside each thread | about 450 to 500 ns | about 360 to 480 ns |
 | Four threads, 100,000 lines, 8.3 MB file (the demo) | about 60 ms | about 41 ms |
 
@@ -24,4 +25,6 @@ Most of the gap between the columns is the standard library: libstdc++'s `std::f
 
 Before the two changes described above the full line took 15.8 µs to format and a synchronous file write 20 µs; the mutex-and-condition-variable queue cost the caller 400 to 600 ns alone and 1.7 µs under four-thread contention.
 
-Not measured: Clang or libc++, tail latency (the benchmark reports averages), or the console sink (it flushes every line on purpose, so it is bound by the terminal).
+Since 0.4.0 the benchmark times every call on its own with the cycle counter (fenced reads, with the cost of the reads themselves measured and taken off) and reports the mean, median, 99th and 99.9th percentiles, the worst call and the heap allocations per call. The tail is where a game loop feels a logger: a call to a sink that does nothing has a median near 150 ns and a 99.9th percentile around 10 microseconds on Windows, and every call allocates once (the formatted message). The table above still shows the means from 0.3; it will be redone with all columns on a quiet machine.
+
+Not measured: Clang or libc++, or the console sink (it flushes every line on purpose, so it is bound by the terminal).
