@@ -38,4 +38,6 @@ Most of the gap between the columns is the standard library: libstdc++'s `std::f
 
 For scale, the first versions of this logger took 15.8 µs to format a full line and 20 µs for a synchronous file write; the mutex-and-condition-variable queue that preceded the lock-free ring cost the caller 400 to 600 ns alone and 1.7 µs under four-thread contention.
 
+One assumption behind every async row: the worker has a core to itself. A server with more busy threads than logical CPUs starves it (one normal-priority thread among seventeen), and then the drop policy drops most of a run and the block policy adds to the tail of every request; raising the worker's priority removed both in a sixteen-thread server test. A worker priority option is on the roadmap for 0.5.0.
+
 Not measured: Clang or libc++, or the console sink (it flushes every line on purpose, so it is bound by the terminal).
